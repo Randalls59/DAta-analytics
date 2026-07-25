@@ -2,7 +2,27 @@
 
 This project collects a **point-in-time Google Maps search inventory** for Tucson, Arizona and compares saved snapshots. It is free to run locally: it uses the public Maps web interface through Playwright and requires no paid API key.
 
-## Run it
+## See it immediately (no scraper setup required)
+
+You only need [Node.js 20 or newer](https://nodejs.org/). Open a terminal in this project folder and run:
+
+```bash
+npm start
+```
+
+Leave that terminal open. In Chrome, Safari, Firefox, or Edge, visit **http://127.0.0.1:4173**. You will immediately see the map with clearly labeled illustrative data. Stop the server later by returning to the terminal and pressing **Ctrl+C**.
+
+If the browser says it cannot connect, confirm the terminal says `Business scanner: http://127.0.0.1:4173`. If port 4173 is already occupied, use:
+
+```bash
+PORT=8080 npm start
+```
+
+and visit **http://127.0.0.1:8080** instead.
+
+## Replace the demo with live Google Maps results
+
+Run these commands from the project folder, one at a time:
 
 ```bash
 npm install
@@ -12,7 +32,15 @@ npm run report
 npm run dashboard
 ```
 
-Open `http://127.0.0.1:4173` for the picture-first business scanner. The dashboard draws a Tucson heat layer, existing-location bubbles, opportunity scores, and a five-zone visual shortlist. Before a live snapshot exists it very visibly uses fictional illustrative demo records—never unlabeled fake market data. Once a scrape contains coordinates, the dashboard automatically switches to the newest snapshot.
+The `scrape` command opens a headless Chromium session, searches Google Maps, and saves a timestamped file in `data/`. The `dashboard` command then reads the newest snapshot automatically. Open `http://127.0.0.1:4173` for the picture-first scanner. It draws a Tucson heat layer, existing-location bubbles, opportunity scores, and a five-zone visual shortlist. Before a live snapshot exists it very visibly uses fictional illustrative demo records—never unlabeled fake market data.
+
+If Google shows a consent page or the headless scrape returns no results, run the visible-browser version and complete the prompt in the opened window:
+
+```bash
+npm run scrape -- --headed
+```
+
+When the scrape finishes, restart the dashboard with `npm start` and refresh the browser. The top-left map badge changes from **ILLUSTRATIVE DATA** to **LIVE SNAPSHOT**. Files in `data/` are your evidence; do not delete them if you want annual opening/closure comparisons.
 
 ## The visual business scanner
 
