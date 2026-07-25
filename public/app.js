@@ -1,0 +1,18 @@
+const bounds={west:-111.10,east:-110.75,north:32.36,south:32.08};
+const svg=document.querySelector('#map');
+const ns='http://www.w3.org/2000/svg';
+const project=p=>({x:(p.longitude-bounds.west)/(bounds.east-bounds.west)*900,y:(bounds.north-p.latitude)/(bounds.north-bounds.south)*590});
+const element=(tag,attrs,parent)=>{const node=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));parent.append(node);return node};
+const roads=document.querySelector('#roads');
+[[70,100,850,510],[40,360,870,350],[180,40,210,570],[430,20,450,570],[680,40,720,570]].forEach((line,i)=>element('path',{d:`M${line[0]} ${line[1]} L${line[2]} ${line[3]}`,class:`road ${i>1?'minor':''}`},roads));
+[['ORACLE',185,80],['CAMPBELL',420,110],['BROADWAY',670,340],['DOWNTOWN',270,390],['RITA RANCH',740,540]].forEach(([text,x,y])=>{const t=element('text',{x,y,class:'label'},roads);t.textContent=text});
+const data=await fetch('/api/market').then(r=>r.json());
+document.querySelector('#notice').textContent=data.demo?'ILLUSTRATIVE DATA · RUN SCRAPER FOR LIVE RESULTS':`LIVE SNAPSHOT · ${new Date(data.capturedAt).toLocaleDateString()}`;
+document.querySelector('#count').textContent=data.places.length;
+document.querySelector('#score').textContent=data.candidates[0]?.score??'—';
+const heat=document.querySelector('#heat');
+data.candidates.forEach(item=>{const p=project(item);element('circle',{cx:p.x,cy:p.y,r:34,fill:item.score>72?'#ff5c35':item.score>48?'#f7bf55':'#66b9aa',opacity:.20+item.score/180},heat)});
+const dots=document.querySelector('#dots');
+data.places.forEach(place=>{const p=project(place);const dot=element('circle',{cx:p.x,cy:p.y,r:5+place.trafficProxy/28,class:'place'},dots);const title=element('title',{},dot);title.textContent=`${place.name}: popularity proxy ${place.trafficProxy}/100`});
+const names=['North / northwest gap','Central demand edge','Eastside whitespace','South growth corridor','Midtown test zone'];
+document.querySelector('#ranking').innerHTML=data.candidates.slice(0,5).map((item,i)=>`<li><span class="rank">0${i+1}</span><span class="place-name">${names[i]}<small class="place-sub">${item.nearestCompetitorMiles.toFixed(1)} mi to nearest mapped shop</small></span><span class="pill">${item.score}</span></li>`).join('');
