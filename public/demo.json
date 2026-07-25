@@ -1,0 +1,14 @@
+{
+  "capturedAt": "Illustrative demo — replace with a live scrape",
+  "places": [
+    {"name":"North Oracle Coffee","category":"coffee","latitude":32.335,"longitude":-110.978,"rating":4.4,"reviews":820},
+    {"name":"Campbell Espresso","category":"coffee","latitude":32.285,"longitude":-110.943,"rating":4.6,"reviews":510},
+    {"name":"University Tea Lab","category":"tea","latitude":32.231,"longitude":-110.955,"rating":4.5,"reviews":1050},
+    {"name":"Downtown Coffee","category":"coffee","latitude":32.222,"longitude":-110.971,"rating":4.3,"reviews":1430},
+    {"name":"Broadway Boba","category":"boba","latitude":32.221,"longitude":-110.887,"rating":4.7,"reviews":690},
+    {"name":"Speedway Coffee","category":"coffee","latitude":32.236,"longitude":-110.903,"rating":4.2,"reviews":960},
+    {"name":"Eastside Juice","category":"juice","latitude":32.215,"longitude":-110.820,"rating":4.5,"reviews":340},
+    {"name":"South Tucson Café","category":"coffee","latitude":32.177,"longitude":-110.969,"rating":4.1,"reviews":440},
+    {"name":"Rita Ranch Drinks","category":"beverage","latitude":32.105,"longitude":-110.773,"rating":4.6,"reviews":270}
+  ]
+}

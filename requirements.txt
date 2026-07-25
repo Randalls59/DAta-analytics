@@ -1,0 +1,2 @@
+# The dashboard uses only Python's standard library. This intentionally empty
+# file lets start.command perform a conventional, repeatable dependency install.
