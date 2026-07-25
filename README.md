@@ -9,7 +9,18 @@ npm install
 npx playwright install chromium
 npm run scrape
 npm run report
+npm run dashboard
 ```
+
+Open `http://127.0.0.1:4173` for the picture-first business scanner. The dashboard draws a Tucson heat layer, existing-location bubbles, opportunity scores, and a five-zone visual shortlist. Before a live snapshot exists it very visibly uses fictional illustrative demo records—never unlabeled fake market data. Once a scrape contains coordinates, the dashboard automatically switches to the newest snapshot.
+
+## The visual business scanner
+
+The scanner is a **site-screening funnel**, not a claim that online reviews equal foot traffic. Google result URLs supply coordinates; review count and rating produce a bounded `0–100` popularity proxy. Candidate grid points are then scored using 65% nearby popularity-weighted demand and 35% low close-range competitor crowding. The map intentionally labels the metric as a proxy and tells the viewer to validate finalists.
+
+For an investable site decision, enrich the shortlist with paid or public traffic counts, Tucson/Pima parcel and zoning data, rent and available square footage, road visibility, ingress/egress, drive-through feasibility, daytime population, household demographics, nearby schools/employers, and field observations by daypart. The score is useful for deciding **where to investigate**, never by itself where to sign a lease.
+
+The concept panel turns the business thesis into a testable merchandising strategy: Japanese cream soda is the visual, hot-weather differentiator, while coffee supplies familiar morning frequency. Test menu, price, ticket time, repeat intent, and daypart mix with pop-ups before committing to land or a long lease.
 
 Use `npm run scrape -- --headed` if Google presents a consent or anti-automation flow. Respect Google's terms, robots controls, rate limits, and applicable law. Do not increase concurrency. Search results are ranked samples, not an official business registry, and can vary by user, viewport, time, and Google's ranking system.
 

@@ -7,6 +7,11 @@ function placeIdFromUrl(url = "") {
   return url.match(/[?&]query_place_id=([^&]+)/)?.[1] ?? url.match(/!1s(0x[0-9a-f]+:0x[0-9a-f]+)/i)?.[1] ?? null;
 }
 
+export function coordinatesFromUrl(url = "") {
+  const match = url.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+  return match ? { latitude: Number(match[1]), longitude: Number(match[2]) } : { latitude: null, longitude: null };
+}
+
 export async function scrapeMaps({ headless = true, queries = QUERIES, maxScrolls = 80 } = {}) {
   const browser = await chromium.launch({ headless });
   const context = await browser.newContext({ locale: "en-US", timezoneId: "America/Phoenix" });
@@ -43,7 +48,7 @@ export async function scrapeMaps({ headless = true, queries = QUERIES, maxScroll
           searchQuery
         };
       }), query);
-      collected.push(...results.map(result => ({ ...result, placeId: placeIdFromUrl(result.url), categories: [query.startsWith("coffee") ? "coffee" : "beverage"] })));
+      collected.push(...results.map(result => ({ ...result, placeId: placeIdFromUrl(result.url), ...coordinatesFromUrl(result.url), categories: [query.startsWith("coffee") ? "coffee" : "beverage"] })));
     }
   } finally {
     await browser.close();
