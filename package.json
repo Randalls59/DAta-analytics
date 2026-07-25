@@ -1,0 +1,20 @@
+{
+  "name": "tucson-maps-market-audit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible Google Maps inventory and snapshot-based churn audit for Tucson beverage businesses",
+  "scripts": {
+    "start": "node src/server.js",
+    "scrape": "node src/cli.js scrape",
+    "report": "node src/cli.js report",
+    "dashboard": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright": "^1.54.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

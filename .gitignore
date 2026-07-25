@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+playwright-report/
+test-results/
+data/*.json
+data/*.csv
+!data/.gitkeep

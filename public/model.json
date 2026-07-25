@@ -1,0 +1,21 @@
+{
+  "meta": {"mode":"sample","updated":"2026-07-25","confidence":32,"note":"Illustrative feasibility model; not investment-grade research."},
+  "tucson": {
+    "opportunityScore":{"value":61,"source":"estimate","note":"Model output using sample competitor records and user assumptions."},
+    "population":{"value":null,"source":"missing","note":"Add current Census/ACS population for the chosen trade area."},
+    "targetCustomer":{"value":"Students, young professionals, families","source":"estimate","note":"Concept hypothesis; validate with interviews and trade-area demographics."},
+    "weather":{"value":"Hot-season cold-drink advantage","source":"estimate","note":"Directional concept assumption; import NOAA monthly normals before investment."},
+    "seasonality":{"value":"Summer cold drinks ↑ / campus cycles vary","source":"estimate","note":"Unvalidated operating assumption."},
+    "competitors":{"value":9,"source":"sample","note":"Fictional sample locations used to demonstrate the dashboard."}
+  },
+  "assumptions": {
+    "averageTicket":{"value":9,"source":"user","unit":"$"},
+    "customersPerDay":{"value":220,"source":"user","unit":"/day"},
+    "openDays":{"value":30,"source":"user","unit":"days"},
+    "cogsPercent":{"value":31,"source":"estimate","unit":"%","note":"Ingredients, cups, lids, and waste assumption."},
+    "monthlyRent":{"value":6500,"source":"user","unit":"$"},
+    "monthlyLabor":{"value":23000,"source":"user","unit":"$"},
+    "otherMonthlyCosts":{"value":8500,"source":"user","unit":"$","note":"Utilities, insurance, software, marketing, repairs, fees, and supplies."}
+  },
+  "missing":["Verified vehicle and pedestrian counts by daypart","Current ACS demographics for each candidate trade area","Actual available-site rents and CAM charges","Zoning and drive-through feasibility","Utility quotes and equipment load","Competitor opening dates and verified closures","Observed tickets, throughput, repeat rate, and menu mix"]
+}
